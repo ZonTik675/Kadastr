@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кадастровый инженер — Кабардино-Балкарская Республика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1A2E4A;
+    --green:   #3D6B4F;
+    --green-l: #4E8963;
+    --beige:   #F7F4EE;
+    --gold:    #C8A46A;
+    --gold-d:  #A8864E;
+    --text:    #2C2C2C;
+    --muted:   #6B7280;
+    --white:   #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--beige);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(26,46,74,.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(200,164,106,.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--gold); letter-spacing: .03em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,.75); text-decoration: none;
+    font-size: .875rem; font-weight: 500; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 9px 22px; border-radius: 4px;
+    font-size: .85rem; font-weight: 600; text-decoration: none;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--gold-d); color: var(--white); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  /* Mountain SVG backdrop */
+  .mountain-bg {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    opacity: .12; pointer-events: none;
+  }
+  /* Grid overlay */
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,164,106,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,106,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1100px; margin: 0 auto; padding: 140px 5% 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,164,106,.15); border: 1px solid rgba(200,164,106,.35);
+    border-radius: 20px; padding: 6px 16px; margin-bottom: 24px;
+    font-size: .78rem; color: var(--gold); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: .3; }
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.18;
+    color: var(--white); margin-bottom: 20px;
+  }
+  h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,.65);
+    line-height: 1.7; margin-bottom: 36px; max-width: 460px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; border-radius: 4px; font-weight: 600;
+    font-size: .95rem; text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--gold-d); color: var(--white); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.3); color: var(--white);
+    padding: 13px 28px; border-radius: 4px; font-size: .95rem;
+    text-decoration: none; transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,164,106,.1); }
+
+  /* Stats card */
+  .hero-stats {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(200,164,106,.2);
+    border-radius: 12px; padding: 36px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--gold); display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: .8rem; color: rgba(255,255,255,.55);
+    margin-top: 6px; letter-spacing: .04em;
+  }
+  .stat-divider {
+    grid-column: span 2;
+    height: 1px; background: rgba(200,164,106,.15);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .eyebrow {
+    font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 12px; display: block;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; color: var(--navy); line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 560px; line-height: 1.75;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--white); }
+  .services-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 52px; flex-wrap: wrap; gap: 20px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    border: 1.5px solid #E8E4DC;
+    border-radius: 10px; padding: 32px;
+    transition: border-color .25s, box-shadow .25s, transform .2s;
+    cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--gold);
+    transition: height .3s;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,46,74,.08); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: var(--beige); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 20px; font-size: 1.4rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+  .service-price {
+    margin-top: 18px; font-size: .82rem; font-weight: 600;
+    color: var(--green); letter-spacing: .02em;
+  }
+
+  /* ─── WHY ─── */
+  #why { background: var(--navy); }
+  #why h2, #why .eyebrow { color: var(--white); }
+  #why .eyebrow { color: var(--gold); }
+  #why .section-desc { color: rgba(255,255,255,.55); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center; margin-top: 52px;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 28px; }
+  .why-item { display: flex; gap: 20px; align-items: flex-start; }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--gold); font-weight: 700;
+    min-width: 36px; line-height: 1;
+  }
+  .why-item h4 {
+    font-size: 1.05rem; font-weight: 600; color: var(--white);
+    margin-bottom: 6px;
+  }
+  .why-item p { font-size: .9rem; color: rgba(255,255,255,.5); line-height: 1.6; }
+  .why-visual {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(200,164,106,.2);
+    border-radius: 12px; padding: 40px; text-align: center;
+  }
+  .license-badge {
+    display: inline-block;
+    background: rgba(200,164,106,.12);
+    border: 1.5px solid var(--gold);
+    border-radius: 8px; padding: 28px;
+    margin-bottom: 24px;
+  }
+  .license-badge .icon { font-size: 2.5rem; }
+  .license-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--white); font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .license-sub { font-size: .85rem; color: rgba(255,255,255,.45); }
+  .cert-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-top: 20px;
+  }
+  .cert-tag {
+    background: rgba(61,107,79,.3); border: 1px solid rgba(61,107,79,.5);
+    border-radius: 20px; padding: 5px 14px;
+    font-size: .78rem; color: rgba(255,255,255,.7); letter-spacing: .03em;
+  }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--beige); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; margin-top: 52px; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    z-index: 0;
+  }
+  .process-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 1.3rem;
+    box-shadow: 0 0 0 6px var(--beige);
+  }
+  .process-step h4 {
+    font-size: 1rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 8px; font-family: 'Playfair Display', serif;
+  }
+  .process-step p { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 60px; align-items: center; margin-top: 52px;
+  }
+  .about-photo {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--green) 100%);
+    border-radius: 10px; aspect-ratio: 4/5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .about-photo::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(transparent, rgba(26,46,74,.6));
+  }
+  .about-photo-label {
+    position: absolute; bottom: 20px; left: 20px; right: 20px; z-index: 2;
+    font-size: .82rem; color: rgba(255,255,255,.8); letter-spacing: .04em;
+  }
+  .about-content h2 { margin-bottom: 20px; }
+  .about-content p { color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
+  .about-quals { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .qual-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px; background: var(--beige); border-radius: 6px;
+  }
+  .qual-icon { font-size: 1.1rem; }
+  .qual-text { font-size: .9rem; color: var(--text); font-weight: 500; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--green); }
+  #contact h2 { color: var(--white); }
+  #contact .eyebrow { color: rgba(255,255,255,.6); }
+  #contact .section-desc { color: rgba(255,255,255,.65); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 60px; margin-top: 52px; align-items: start;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  label { font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.8); letter-spacing: .04em; }
+  input, textarea, select {
+    background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+    border-radius: 6px; padding: 12px 16px;
+    font-size: .95rem; color: var(--white); font-family: 'Inter', sans-serif;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.35); }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    background: var(--gold); color: var(--navy);
+    padding: 15px 40px; border: none; border-radius: 4px;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: background .2s, transform .15s;
+    align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--gold-d); color: var(--white); transform: translateY(-1px); }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-card {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px; padding: 24px; display: flex; gap: 18px; align-items: flex-start;
+  }
+  .contact-card-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(200,164,106,.2); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-card h4 {
+    font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.6);
+    letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .contact-card p, .contact-card a {
+    color: var(--white); font-size: .95rem; text-decoration: none; line-height: 1.55;
+  }
+  .contact-card a:hover { color: var(--gold); }
+  .territory-note {
+    background: rgba(200,164,106,.12); border: 1px solid rgba(200,164,106,.3);
+    border-radius: 8px; padding: 16px 20px;
+    font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.6;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy); padding: 40px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 1px solid rgba(200,164,106,.15);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); font-weight: 700;
+  }
+  .footer-logo span { color: rgba(255,255,255,.5); font-weight: 400; }
+  .footer-copy { font-size: .82rem; color: rgba(255,255,255,.35); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: .82rem; color: rgba(255,255,255,.45); text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo { aspect-ratio: 3/1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .process-steps::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">КИ·КБР <span>Кадастровый инженер</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#why">Преимущества</a></li>
+    <li><a href="#process">Как работаем</a></li>
+    <li><a href="#about">О специалисте</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Консультация</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-overlay"></div>
+  <svg class="mountain-bg" viewBox="0 0 1440 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 340 L80 220 L160 260 L260 130 L340 180 L420 80 L480 120 L560 40 L620 100 L700 20 L780 80 L860 50 L920 110 L1000 60 L1080 140 L1160 90 L1240 170 L1320 120 L1440 200 L1440 340 Z" fill="var(--gold)" opacity=".5"/>
+    <path d="M0 340 L100 280 L200 300 L320 210 L420 250 L520 160 L600 200 L700 120 L800 170 L900 130 L1000 190 L1100 150 L1200 220 L1320 180 L1440 250 L1440 340 Z" fill="var(--green)" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Кабардино-Балкарская Республика</div>
+      <h1>Кадастровый<br>инженер<br><em>под ключ</em></h1>
+      <p class="hero-sub">Оформление земли и недвижимости в КБР. Межевание, технические планы, исправление ошибок в ЕГРН — профессионально и в срок.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Получить консультацию</a>
+        <a href="#services" class="btn-outline">Все услуги</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">20+</span>
+        <div class="stat-label">лет в кадастре КБР</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2000+</span>
+        <div class="stat-label">объектов оформлено</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <div class="stat-label">объектов поставлено на учёт</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">14</span>
+        <div class="stat-label">районов республики</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <span class="eyebrow">Что я делаю</span>
+        <h2>Кадастровые услуги<br>в КБР</h2>
+      </div>
+      <p class="section-desc">Полный спектр работ с земельными участками и объектами капитального строительства на территории республики.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <h3>Межевание земельного участка</h3>
+        <p>Установление и закрепление границ участка на местности. Подготовка межевого плана для постановки на кадастровый учёт.</p>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Технический план здания</h3>
+        <p>Описание здания, сооружения или объекта незавершённого строительства для регистрации права собственности.</p>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Технический план помещения</h3>
+        <p>Для квартир, нежилых помещений и частей здания — постановка на учёт и оформление в собственность.</p>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Исправление реестровых ошибок</h3>
+        <p>Устранение ошибок в сведениях ЕГРН о местоположении границ и характеристиках объектов.</p>
+       
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Акт обследования</h3>
+        <p>Подтверждение прекращения существования объекта для снятия с кадастрового учёта.</p>
+       
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗺️</div>
+        <h3>Схема расположения участка</h3>
+        <p>Подготовка схемы на кадастровом плане территории для формирования нового земельного участка.</p>
+       
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-inner">
+    <span class="eyebrow">Почему выбирают меня</span>
+    <h2>Надёжно. Точно.<br>В интересах клиента.</h2>
+    <p class="section-desc">Работаю по всей КБР — от Нальчика до горных районов. Знаю местную специфику земельных отношений.</p>
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Аттестат кадастрового инженера</h4>
+            <p>Работаю на основании квалификационного аттестата, внесён в государственный реестр кадастровых инженеров.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Знание КБР от первого лица</h4>
+            <p>Опыт работы с особенностями горного рельефа, пастбищными угодьями и сложными кадастровыми ситуациями республики.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Документы с первого раза</h4>
+            <p>Проверяю каждый план перед сдачей. Приостановки и отказы Росреестра — редкое исключение, не правило.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <h4>Сопровождение до регистрации</h4>
+            <p>Не бросаю после сдачи документов. Отвечаю на запросы Росреестра и довожу дело до получения выписки из ЕГРН.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="license-badge">
+          <div class="icon">🏅</div>
+        </div>
+        <div class="license-title">Квалификационный аттестат</div>
+        <div class="license-sub">Реестр кадастровых инженеров РФ<br>Кабардино-Балкарская Республика</div>
+        <div class="cert-tags">
+          <span class="cert-tag">Росреестр</span>
+          <span class="cert-tag">ЕГРН</span>
+          <span class="cert-tag">Земельный кодекс РФ</span>
+          <span class="cert-tag">ФЗ-218</span>
+          <span class="cert-tag">ГКН</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <span class="eyebrow">Как это работает</span>
+    <h2>От заявки до<br>выписки из ЕГРН</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-circle">📞</div>
+        <h4>Консультация</h4>
+        <p>Изучаю вашу ситуацию, объясняю какие документы нужны и называю стоимость</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">📁</div>
+        <h4>Сбор документов</h4>
+        <p>Помогаю собрать необходимый пакет, проверяю правоустанавливающие документы</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">🏔️</div>
+        <h4>Полевые работы</h4>
+        <p>Выезжаю на объект, произвожу геодезические измерения с точностью ≤ 10 см</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">📄</div>
+        <h4>Подготовка плана</h4>
+        <p>Оформляю межевой или технический план в соответствии с требованиями Росреестра</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">✅</div>
+        <h4>Постановка на учёт</h4>
+        <p>Подаю документы в Росреестр, сопровождаю до получения выписки из ЕГРН</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo">
+        <span>👷</span>
+        <div class="about-photo-label">Кадастровый инженер · КБР</div>
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">О специалисте</span>
+        <h2>Профессионал с практикой в КБР</h2>
+        <p>Кадастровый инженер с действующим квалификационным аттестатом. Работаю по всей Кабардино-Балкарской Республике — Нальчик, Баксанский, Зольский, Чегемский, Эльбрусский и другие районы.</p>
+        <p>Специализируюсь на сложных случаях: пересечения границ, споры с соседями, оформление горных и труднодоступных участков, исправление ошибок в сведениях ЕГРН.</p>
+        <div class="about-quals">
+          <div class="qual-row">
+            <span class="qual-icon">🎓</span>
+            <span class="qual-text">Высшее профильное образование по землеустройству</span>
+          </div>
+          <div class="qual-row">
+            <span class="qual-icon">📜</span>
+            <span class="qual-text">Квалификационный аттестат кадастрового инженера РФ</span>
+          </div>
+          <div class="qual-row">
+            <span class="qual-icon">🗂️</span>
+            <span class="qual-text">Член СРО кадастровых инженеров</span>
+          </div>
+          <div class="qual-row">
+            <span class="qual-icon">📍</span>
+            <span class="qual-text">Работаю во всех районах КБР</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="eyebrow">Связаться</span>
+    <h2>Оставьте заявку</h2>
+    <p class="section-desc">Расскажите о вашем объекте — отвечу в течение 2 часов в рабочее время.</p>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" placeholder="Мухамед Кумахов">
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+7 (928) ___-__-__">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Нужная услуга</label>
+          <select>
+            <option value="" disabled selected>Выберите услугу...</option>
+            <option>Межевание земельного участка</option>
+            <option>Технический план здания</option>
+            <option>Технический план помещения</option>
+            <option>Исправление реестровой ошибки</option>
+            <option>Акт обследования</option>
+            <option>Схема расположения участка</option>
+            <option>Другое / не знаю</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Район / населённый пункт</label>
+          <input type="text" placeholder="Нальчик, Баксан, Чегем...">
+        </div>
+        <div class="form-group">
+          <label>Описание ситуации</label>
+          <textarea placeholder="Кратко опишите объект и что требуется сделать..."></textarea>
+        </div>
+        <button class="btn-submit">Отправить заявку →</button>
+      </div>
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-card-icon">📱</div>
+          <div>
+            <h4>Телефон / WhatsApp</h4>
+            <a href="tel:+79280000000">+7 (928) 000-00-00</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:info@kadastr-kbr.ru">info@kadastr-kbr.ru</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div>
+            <h4>Режим работы</h4>
+            <p>Пн–Пт: 9:00 – 18:00<br>Сб: 10:00 – 15:00</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <h4>Зона обслуживания</h4>
+            <p>Кабардино-Балкарская Республика</p>
+          </div>
+        </div>
+        <div class="territory-note">
+          <span>🏔️</span>
+          <span>Работаю по всей территории КБР, включая горные и труднодоступные районы. Выезд на объект включён в стоимость для населённых пунктов в радиусе 50 км от Нальчика.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">КИ·КБР <span>© 2025</span></div>
+  <div class="footer-copy">Кадастровый инженер — Кабардино-Балкарская Республика</div>
+  <div class="footer-links">
+    <a href="#services">Услуги</a>
+    <a href="#about">О специалисте</a>
+    <a href="#contact">Контакты</a>
+  </div>
+</footer>
+
+</body>
+</html>
